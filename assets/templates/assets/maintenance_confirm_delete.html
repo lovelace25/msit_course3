@@ -1,0 +1,70 @@
+{% extends "assets/base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Confirm Delete Maintenance Record</h4>
+                </div>
+                <div class="card-body">
+                    <!-- Warning Message -->
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <strong>Warning:</strong> This action cannot be undone!
+                    </div>
+
+                    <!-- Maintenance Record Summary -->
+                    <div class="mb-4">
+                        <h5>Maintenance Record Details:</h5>
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>Asset:</th>
+                                <td>{{ object.asset.name }} ({{ object.asset.get_asset_type_display }})</td>
+                            </tr>
+                            <tr>
+                                <th>Service Date:</th>
+                                <td>{{ object.service_date|date:"F d, Y" }}</td>
+                            </tr>
+                            <tr>
+                                <th>Description:</th>
+                                <td>{{ object.description|linebreaks }}</td>
+                            </tr>
+                            <tr>
+                                <th>Cost:</th>
+                                <td>${{ object.cost }}</td>
+                            </tr>
+                            <tr>
+                                <th>Recorded On:</th>
+                                <td>{{ object.created_at|date:"F d, Y" }}</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- Confirmation Form -->
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'asset-detail' object.asset.pk %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Yes, Delete Record
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Information Card -->
+            <div class="card mt-3">
+                <div class="card-body bg-info text-white">
+                    <h6><i class="bi bi-info-circle"></i> Why Delete?</h6>
+                    <p class="mb-0 small">Delete maintenance records only if they were entered in error. Consider keeping historical records for audit purposes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
